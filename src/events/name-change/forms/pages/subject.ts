@@ -23,7 +23,12 @@ import {
   farajalandNameConfig,
   passportValidator
 } from '@countryconfig/events/birth/validators'
-import { createSelectOptions } from '@countryconfig/events/utils'
+import {
+  birthRecordValue,
+  createSelectOptions,
+  enableUnlessProvidedByBirthRecord,
+  protectedBirthRecordNotice
+} from '@countryconfig/events/utils'
 
 const IdType = {
   NATIONAL_ID: 'NATIONAL_ID',
@@ -54,12 +59,7 @@ const idTypeOptions = createSelectOptions(IdType, idTypeMessageDescriptors)
 // The National ID held on the birth record found by the BRN lookup, if any.
 // Birth records usually carry no NID, so this is often empty even after a
 // successful lookup.
-const nidFromBirthRecord = field('subject.brnSearch').getByPath([
-  'data',
-  'firstResult',
-  'declaration',
-  'child.nid'
-])
+const nidFromBirthRecord = birthRecordValue('subject.brnSearch', 'child.nid')
 
 export { IdType as SubjectIdType }
 
@@ -154,6 +154,7 @@ export const subject = defineFormPage({
       ],
       parent: [field('subject.nationality')]
     },
+    protectedBirthRecordNotice('subject.brnSearch', 'subject.protectedNotice'),
     {
       id: 'subject.brn',
       type: FieldType.TEXT,
@@ -208,10 +209,7 @@ export const subject = defineFormPage({
           type: ConditionalType.SHOW,
           conditional: field('subject.idType').isEqualTo(IdType.NATIONAL_ID)
         },
-        {
-          type: ConditionalType.ENABLE,
-          conditional: nidFromBirthRecord.isFalsy()
-        }
+        enableUnlessProvidedByBirthRecord('subject.brnSearch', 'child.nid')
       ],
       parent: [field('subject.idType'), field('subject.brnSearch')]
     },
@@ -245,19 +243,9 @@ export const subject = defineFormPage({
         id: 'event.name-change.action.declare.form.section.subject.field.nameAtBirth.label'
       },
       parent: field('subject.brnSearch'),
-      value: field('subject.brnSearch').getByPath([
-        'data',
-        'firstResult',
-        'declaration',
-        'child.name'
-      ]),
+      value: birthRecordValue('subject.brnSearch', 'child.name'),
       conditionals: [
-        {
-          type: ConditionalType.ENABLE,
-          conditional: field('subject.brnSearch')
-            .getByPath(['data', 'firstResult'])
-            .isFalsy()
-        }
+        enableUnlessProvidedByBirthRecord('subject.brnSearch', 'child.name')
       ]
     },
     {
@@ -280,19 +268,9 @@ export const subject = defineFormPage({
         }
       ],
       parent: field('subject.brnSearch'),
-      value: field('subject.brnSearch').getByPath([
-        'data',
-        'firstResult',
-        'declaration',
-        'child.dob'
-      ]),
+      value: birthRecordValue('subject.brnSearch', 'child.dob'),
       conditionals: [
-        {
-          type: ConditionalType.ENABLE,
-          conditional: field('subject.brnSearch')
-            .getByPath(['data', 'firstResult'])
-            .isFalsy()
-        }
+        enableUnlessProvidedByBirthRecord('subject.brnSearch', 'child.dob')
       ]
     }
   ]

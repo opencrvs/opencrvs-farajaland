@@ -22,9 +22,12 @@ import {
 } from '@opencrvs/toolkit/events'
 import { farajalandNameConfig } from '@countryconfig/events/birth/validators'
 import {
+  birthRecordValue,
   defaultStreetAddressConfiguration,
   emptyMessage,
-  getNestedFieldValidators
+  enableUnlessProvidedByBirthRecord,
+  getNestedFieldValidators,
+  protectedBirthRecordNotice
 } from '@countryconfig/events/utils'
 
 export const adoptionDetails = defineFormPage({
@@ -102,6 +105,7 @@ export const adoptionDetails = defineFormPage({
         }
       ]
     },
+    protectedBirthRecordNotice('adoptee.brnSearch', 'adoptee.protectedNotice'),
     {
       id: 'adoptee.brn',
       type: FieldType.TEXT,
@@ -140,19 +144,9 @@ export const adoptionDetails = defineFormPage({
         id: 'event.adoption.action.declare.form.section.adoptionDetails.field.adoptee.name.label'
       },
       parent: field('adoptee.brnSearch'),
-      value: field('adoptee.brnSearch').getByPath([
-        'data',
-        'firstResult',
-        'declaration',
-        'child.name'
-      ]),
+      value: birthRecordValue('adoptee.brnSearch', 'child.name'),
       conditionals: [
-        {
-          type: ConditionalType.ENABLE,
-          conditional: field('adoptee.brnSearch')
-            .getByPath(['data', 'firstResult'])
-            .isFalsy()
-        }
+        enableUnlessProvidedByBirthRecord('adoptee.brnSearch', 'child.name')
       ]
     },
     {
@@ -175,19 +169,9 @@ export const adoptionDetails = defineFormPage({
         id: 'event.adoption.action.declare.form.section.adoptionDetails.field.adoptee.dob.label'
       },
       parent: field('adoptee.brnSearch'),
-      value: field('adoptee.brnSearch').getByPath([
-        'data',
-        'firstResult',
-        'declaration',
-        'child.dob'
-      ]),
+      value: birthRecordValue('adoptee.brnSearch', 'child.dob'),
       conditionals: [
-        {
-          type: ConditionalType.ENABLE,
-          conditional: field('adoptee.brnSearch')
-            .getByPath(['data', 'firstResult'])
-            .isFalsy()
-        }
+        enableUnlessProvidedByBirthRecord('adoptee.brnSearch', 'child.dob')
       ]
     },
     {

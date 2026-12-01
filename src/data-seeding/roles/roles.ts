@@ -237,7 +237,7 @@ export const roles: Role[] = [
       { type: 'record.read', options: { placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.edit', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.notify', options: { placeOfEvent: 'administrativeArea' } },
-      { type: 'record.declare', options: { placeOfEvent: 'administrativeArea', event: ['death'] } }
+      { type: 'record.declare', options: { placeOfEvent: 'administrativeArea' } }
     ])
   },
   {

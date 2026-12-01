@@ -1399,6 +1399,7 @@ form.field.nidNotVerifiedReviewSection,,Unauthenticated,Non authentifié
 form.field.nidOffline,,National ID authentication is currently not available offline.,L'authentification de la carte d'identité nationale n'est actuellement pas disponible hors ligne.
 form.field.nidVerificationOngoing,Label for indicating offline status for the user. NID verification is not currently available offline.,National ID authentication is currently not available offline.,L'authentification de l'identifiant national n'est actuellement pas disponible hors ligne
 form.field.nidVerified,,Authenticated,Authentifié
+form.field.notice.protectedBirthRecord,Shown under a birth registration number search when the record found is sealed and its details are withheld,"This birth record is protected, so its details cannot be filled in automatically. Please enter them from the supporting documents.","Cet acte de naissance est protégé, ses informations ne peuvent donc pas être remplies automatiquement. Veuillez les saisir à partir des pièces justificatives."
 form.field.previewGroups.primaryAddress,,Place of residence,Adresse résidentielle
 form.field.previewGroups.secondaryAddress,,Secondary address,Adresse secondaire
 form.field.select.placeholder,,Select,Sélectionnez

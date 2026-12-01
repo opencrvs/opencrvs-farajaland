@@ -41,6 +41,10 @@ function secureFieldWhileSealed(field: FieldConfig): FieldConfig {
  * meant to keep out (opencrvs-core#13289). Applying this to the whole form
  * keeps that true for fields added later, instead of relying on each one
  * remembering to declare `secured`.
+ *
+ * Search results are redacted for every user, including the National
+ * Registrar, so forms that pre-fill from a birth record lookup must not
+ * assume the record's details come back - see `birth-record-lookup.ts`.
  */
 export function securePageWhileSealed<T extends FormPageConfig>(page: T): T {
   return { ...page, fields: page.fields.map(secureFieldWhileSealed) }
