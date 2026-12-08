@@ -180,6 +180,7 @@ export const eventDetails = defineFormPage({
       type: FieldType.DATE,
       required: true,
       secured: true,
+      analytics: true,
       validation: [
         {
           message: {
