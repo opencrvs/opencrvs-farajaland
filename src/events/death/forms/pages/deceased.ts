@@ -272,6 +272,7 @@ export const deceased = defineFormPage({
       id: 'deceased.dob',
       type: FieldType.DATE,
       required: true,
+      analytics: true,
       validation: [
         {
           message: {
