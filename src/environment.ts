@@ -8,7 +8,14 @@
  *
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
-import { bool, cleanEnv, port, str, url } from 'envalid'
+import { bool, cleanEnv, port, str, url, makeValidator } from 'envalid'
+import { z } from 'zod'
+
+/** A UUID. Events rejects a client ID that is not a UUID. */
+const uuid = makeValidator<string>((value) => z.uuid().parse(value))
+const uuidOrEmpty = makeValidator<string>((value) =>
+  value === '' ? value : z.uuid().parse(value)
+)
 
 export const env = cleanEnv(process.env, {
   DOMAIN: str({ devDefault: '*' }),
@@ -75,18 +82,30 @@ export const env = cleanEnv(process.env, {
   }),
   TELEMETRY_ENABLED: bool({
     default: true,
-    desc: "When true, usage telemetry received from the events service is forwarded to the OpenCRVS status service."
+    desc: 'When true, usage telemetry received from the events service is forwarded to the OpenCRVS status service.'
   }),
   COUNTRY_CODE: str({
-    default: "FAR",
-    desc: "ISO-style country code of this instance, reported with telemetry."
+    default: 'FAR',
+    desc: 'ISO-style country code of this instance, reported with telemetry.'
   }),
   ORGANISATION: str({
-    default: "OpenCRVS",
-    desc: "Organisation running this instance, reported with telemetry. Empty by default."
+    default: 'OpenCRVS',
+    desc: 'Organisation running this instance, reported with telemetry. Empty by default.'
   }),
   ENVIRONMENT_NAME: str({
     default: 'development',
-    desc: "Environment name (e.g. \"production\", \"staging\") reported as the telemetry environment."
+    desc: 'Environment name (e.g. "production", "staging") reported as the telemetry environment.'
+  }),
+  MOSIP_INTEGRATION_CLIENT_ID: uuidOrEmpty({
+    default: '',
+    desc: "Client id of the MOSIP integration that GET /config/integrations declares. Must match the mosip-api's OPENCRVS_CLIENT_ID. Leave empty to declare no MOSIP integration."
+  }),
+  COUNTRY_CONFIG_CLIENT_ID: uuid({
+    devDefault: '3c726498-2b2f-47ae-8e53-f6e406a0de13',
+    desc: "OpenCRVS system client ID that country config calls core with, e.g. to read locations after an action confirmation. Core's requests to country config carry no token. The opencrvs-services chart sets it."
+  }),
+  COUNTRY_CONFIG_CLIENT_SECRET: str({
+    devDefault: '0fe62f63-657a-40fb-a406-cec6657dc0cc',
+    desc: 'OpenCRVS system client secret for COUNTRY_CONFIG_CLIENT_ID. The opencrvs-services chart generates it.'
   })
 })

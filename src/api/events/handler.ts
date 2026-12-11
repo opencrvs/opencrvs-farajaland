@@ -37,9 +37,8 @@ import {
 import { logger } from '@countryconfig/logger'
 import { generateRegistrationNumber } from '../registration/registrationNumber'
 import { createClient } from '@opencrvs/toolkit/api'
+import { getCoreApiToken } from '@countryconfig/api/core-api-token'
 import { Event } from '@countryconfig/events/utils'
-import { getMarriageDissolutionToken } from './dissolution-service'
-import { getAdoptionSealingToken } from './sealing-service'
 
 export function getEventsHandler(_: Hapi.Request, h: Hapi.ResponseToolkit) {
   return h.response(eventConfigs).code(200)
@@ -59,7 +58,7 @@ export async function onAnyActionHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
 
   await sendInformantNotification({ event, token })
@@ -76,7 +75,7 @@ export async function onBirthActionHandler(
     return h.response({}).code(200)
   }
 
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   await sendInformantNotification({ event, token })
 
@@ -157,7 +156,7 @@ export async function onBirthCorrectionActionHandler(
     return h.response({}).code(200)
   }
 
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   await sendInformantNotification({ event, token })
   const pendingAction = getPendingAction(event.actions)
@@ -202,6 +201,7 @@ export async function onBirthCorrectionActionHandler(
   try {
     if (!childHasNid) {
       await mosipInteropClient.register({
+        eventId: event.id,
         trackingId: event.trackingId,
         requestFields: {
           birthCertificateNumber,
@@ -281,7 +281,7 @@ export async function onDeathActionHandler(
     return h.response({}).code(200)
   }
 
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   await sendInformantNotification({ event, token })
 
@@ -373,7 +373,7 @@ async function dissolveMarriageRecord(
   declaration: ReturnType<typeof aggregateActionDeclarations>,
   divorceEvent: EventDocument
 ): Promise<dissolveMarriageResult> {
-  const dissolutionToken = await getMarriageDissolutionToken()
+  const dissolutionToken = await getCoreApiToken().catch(() => undefined)
 
   if (!dissolutionToken) {
     return {
@@ -489,7 +489,7 @@ async function sealOriginalBirthRecord(
   declaration: ReturnType<typeof aggregateActionDeclarations>,
   adoptionEvent: EventDocument
 ): Promise<SealResult> {
-  const sealingToken = await getAdoptionSealingToken()
+  const sealingToken = await getCoreApiToken().catch(() => undefined)
 
   if (!sealingToken) {
     return {

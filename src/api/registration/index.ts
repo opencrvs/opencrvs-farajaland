@@ -11,6 +11,7 @@
 import * as Hapi from '@hapi/hapi'
 import { generateRegistrationNumber } from './registrationNumber'
 import { createClient } from '@opencrvs/toolkit/api'
+import { getCoreApiToken } from '@countryconfig/api/core-api-token'
 import {
   aggregateActionDeclarations,
   EventDocument,
@@ -64,7 +65,7 @@ export async function onRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   const eventId = event.id
   const action = getPendingAction(event.actions)
@@ -157,7 +158,7 @@ export async function onMosipBirthRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
@@ -189,29 +190,36 @@ export async function onMosipBirthRegisterHandler(
     )
     const informantPsut = getInformantPsut(declaration, birthInformantSection)
 
-    // @TODO: Check whether this might crash country-config if MOSIP doesn't respond
-    mosipInteropClient.register({
-      trackingId: event.trackingId,
-      requestFields: {
-        birthCertificateNumber: registrationNumber,
-        fullName: [
-          childName?.firstname,
-          childName?.middlename,
-          childName?.surname
-        ]
-          .filter(Boolean)
-          .join(' '),
-        dateOfBirth: declaration['child.dob'],
-        gender: declaration['child.gender']
-      },
-      notification: {
-        recipientEmail: '@TODO',
-        recipientFullName: '@TODO',
-        recipientPhone: '@TODO'
-      },
-      metaInfo: { informantPsut },
-      audit: {}
-    })
+    mosipInteropClient
+      .register({
+        eventId: event.id,
+        trackingId: event.trackingId,
+        requestFields: {
+          birthCertificateNumber: registrationNumber,
+          fullName: [
+            childName?.firstname,
+            childName?.middlename,
+            childName?.surname
+          ]
+            .filter(Boolean)
+            .join(' '),
+          dateOfBirth: declaration['child.dob'],
+          gender: declaration['child.gender']
+        },
+        notification: {
+          recipientEmail: '@TODO',
+          recipientFullName: '@TODO',
+          recipientPhone: '@TODO'
+        },
+        metaInfo: { informantPsut },
+        audit: {}
+      })
+      .catch((error) => {
+        logger.error(
+          { eventId: event.id, err: error },
+          'Failed to send the birth registration to MOSIP'
+        )
+      })
 
     return h.response().code(202)
   } catch (error) {
@@ -227,7 +235,7 @@ export async function onMosipDeathRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
@@ -260,30 +268,37 @@ export async function onMosipDeathRegisterHandler(
         : 'informant'
     const informantPsut = getInformantPsut(declaration, deathInformantSection)
 
-    // @TODO: Check whether this might crash country-config if MOSIP doesn't respond
-    mosipInteropClient.register({
-      trackingId: event.trackingId,
-      requestFields: {
-        deathCertificateNumber: registrationNumber,
-        fullName: [
-          deceasedName?.firstname,
-          deceasedName?.middlename,
-          deceasedName?.surname
-        ]
-          .filter(Boolean)
-          .join(' '),
-        dateOfBirth: declaration['deceased.dob'],
-        gender: declaration['deceased.gender'],
-        nationalIdNumber: declaration['deceased.nid']
-      },
-      notification: {
-        recipientEmail: '@TODO',
-        recipientFullName: '@TODO',
-        recipientPhone: '@TODO'
-      },
-      metaInfo: { informantPsut },
-      audit: {}
-    })
+    mosipInteropClient
+      .register({
+        eventId: event.id,
+        trackingId: event.trackingId,
+        requestFields: {
+          deathCertificateNumber: registrationNumber,
+          fullName: [
+            deceasedName?.firstname,
+            deceasedName?.middlename,
+            deceasedName?.surname
+          ]
+            .filter(Boolean)
+            .join(' '),
+          dateOfBirth: declaration['deceased.dob'],
+          gender: declaration['deceased.gender'],
+          nationalIdNumber: declaration['deceased.nid']
+        },
+        notification: {
+          recipientEmail: '@TODO',
+          recipientFullName: '@TODO',
+          recipientPhone: '@TODO'
+        },
+        metaInfo: { informantPsut },
+        audit: {}
+      })
+      .catch((error) => {
+        logger.error(
+          { eventId: event.id, err: error },
+          'Failed to send the death registration to MOSIP'
+        )
+      })
 
     return h.response().code(202)
   } catch (error) {

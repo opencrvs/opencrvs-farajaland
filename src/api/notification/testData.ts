@@ -1,5 +1,9 @@
 import { Recipient, TriggerEvent } from '@opencrvs/toolkit/notification'
-import { UUID, DocumentPath } from '@opencrvs/toolkit/events'
+import {
+  UUID,
+  DocumentPath,
+  INITIAL_EVENT_CONFIG_VERSION_ID
+} from '@opencrvs/toolkit/events'
 import { TriggerEventPayloadPair } from './handler'
 import {
   Action,
@@ -416,7 +420,8 @@ const birthNotificationEvent: EventDocument = {
   createdAt: '2025-08-20T03:24:04.815Z',
   updatedAt: '2025-08-20T03:24:04.815Z',
   actions: [CreateAction, AssignAction, RequestBirthNotificationAction],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const birthDeclarationEvent: EventDocument = {
@@ -425,7 +430,8 @@ const birthDeclarationEvent: EventDocument = {
   createdAt: '2025-08-20T03:24:04.815Z',
   updatedAt: '2025-08-20T03:24:04.815Z',
   actions: [CreateAction, AssignAction, RequestBirthDeclarationAction],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const birthRegistrationEvent: EventDocument = {
@@ -439,7 +445,8 @@ const birthRegistrationEvent: EventDocument = {
     BirthDeclarationAction,
     RequestRegistrationAction
   ],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const birthRejectionEvent: EventDocument = {
@@ -453,7 +460,8 @@ const birthRejectionEvent: EventDocument = {
     BirthDeclarationAction,
     RequestRejectionAction
   ],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const deathNotificationEvent: EventDocument = {
@@ -462,7 +470,8 @@ const deathNotificationEvent: EventDocument = {
   createdAt: '2025-08-20T03:24:04.815Z',
   updatedAt: '2025-08-20T03:24:04.815Z',
   actions: [CreateAction, AssignAction, RequestDeathNotificationAction],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const deathDeclarationEvent: EventDocument = {
@@ -471,7 +480,8 @@ const deathDeclarationEvent: EventDocument = {
   createdAt: '2025-08-20T03:24:04.815Z',
   updatedAt: '2025-08-20T03:24:04.815Z',
   actions: [CreateAction, AssignAction, RequestDeathDeclarationAction],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const deathRegistrationEvent: EventDocument = {
@@ -485,7 +495,8 @@ const deathRegistrationEvent: EventDocument = {
     DeathDeclarationAction,
     RequestRegistrationAction
   ],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 const deathRejectionEvent: EventDocument = {
@@ -499,7 +510,8 @@ const deathRejectionEvent: EventDocument = {
     DeathDeclarationAction,
     RequestRejectionAction
   ],
-  trackingId: 'PRZIB7'
+  trackingId: 'PRZIB7',
+  configVersionId: INITIAL_EVENT_CONFIG_VERSION_ID
 }
 
 export const informantNotificationTestData: {
@@ -507,44 +519,44 @@ export const informantNotificationTestData: {
   actionType: ActionType
   eventDocument: EventDocument
 }[] = [
-    {
-      eventType: Event.Birth,
-      actionType: ActionType.NOTIFY,
-      eventDocument: birthNotificationEvent
-    },
-    {
-      eventType: Event.Birth,
-      actionType: ActionType.DECLARE,
-      eventDocument: birthDeclarationEvent
-    },
-    {
-      eventType: Event.Birth,
-      actionType: ActionType.REGISTER,
-      eventDocument: birthRegistrationEvent
-    },
-    {
-      eventType: Event.Birth,
-      actionType: ActionType.REJECT,
-      eventDocument: birthRejectionEvent
-    },
-    {
-      eventType: Event.Death,
-      actionType: ActionType.NOTIFY,
-      eventDocument: deathNotificationEvent
-    },
-    {
-      eventType: Event.Death,
-      actionType: ActionType.DECLARE,
-      eventDocument: deathDeclarationEvent
-    },
-    {
-      eventType: Event.Death,
-      actionType: ActionType.REGISTER,
-      eventDocument: deathRegistrationEvent
-    },
-    {
-      eventType: Event.Death,
-      actionType: ActionType.REJECT,
-      eventDocument: deathRejectionEvent
-    }
-  ]
+  {
+    eventType: Event.Birth,
+    actionType: ActionType.NOTIFY,
+    eventDocument: birthNotificationEvent
+  },
+  {
+    eventType: Event.Birth,
+    actionType: ActionType.DECLARE,
+    eventDocument: birthDeclarationEvent
+  },
+  {
+    eventType: Event.Birth,
+    actionType: ActionType.REGISTER,
+    eventDocument: birthRegistrationEvent
+  },
+  {
+    eventType: Event.Birth,
+    actionType: ActionType.REJECT,
+    eventDocument: birthRejectionEvent
+  },
+  {
+    eventType: Event.Death,
+    actionType: ActionType.NOTIFY,
+    eventDocument: deathNotificationEvent
+  },
+  {
+    eventType: Event.Death,
+    actionType: ActionType.DECLARE,
+    eventDocument: deathDeclarationEvent
+  },
+  {
+    eventType: Event.Death,
+    actionType: ActionType.REGISTER,
+    eventDocument: deathRegistrationEvent
+  },
+  {
+    eventType: Event.Death,
+    actionType: ActionType.REJECT,
+    eventDocument: deathRejectionEvent
+  }
+]

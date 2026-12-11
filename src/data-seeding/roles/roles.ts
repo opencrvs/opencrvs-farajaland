@@ -119,7 +119,6 @@ export const roles: Role[] = [
         { type: 'user.read' },
         { type: 'user.search' },
         { type: 'performance.read' },
-        { type: 'record.reindex' },
         { type: 'integration.create' },
         { type: 'performance.read-dashboards' },
         {
@@ -217,9 +216,8 @@ export const roles: Role[] = [
       { type: 'record.declare', options: { placeOfEvent: 'location', event: ['death'] } },
       { type: 'record.read', options: { placeOfEvent: 'location' } },
       { type: 'record.notify', options: { placeOfEvent: 'location', event: ['birth'] } },
-      // The edit scope should have the notifiedBy: 'user' option after its implemented on
-      // https://github.com/opencrvs/opencrvs-core/issues/11875
-      { type: 'record.edit', options: { placeOfEvent: 'location' } }
+      { type: 'record.edit', options: { placeOfEvent: 'location', event: ['birth'], notifiedBy: 'user', status: ['NOTIFIED'] } },
+      { type: 'record.edit', options: { placeOfEvent: 'location', event: ['death'] } }
     ])
   },
   {
@@ -236,7 +234,6 @@ export const roles: Role[] = [
       { type: 'record.create', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.read', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.edit', options: { placeOfEvent: 'administrativeArea' } },
-      { type: 'record.notify', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.declare', options: { placeOfEvent: 'administrativeArea' } }
     ])
   },

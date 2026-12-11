@@ -8,8 +8,6 @@
  *
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
+import { createTestCoreKey } from '@opencrvs/toolkit/request-signing'
 
-// Seeded by default in farajaland's employee data (data-seeding/employees).
-export const NATIONAL_SYSTEM_ADMIN_USERNAME = 'j.campbell'
-export const NATIONAL_SYSTEM_ADMIN_PASSWORD = 'test'
-export const DEFAULT_TOKEN_EXPIRY_SECONDS = 600
+export const coreKey = createTestCoreKey()
