@@ -38,6 +38,16 @@ The default values for these variables have been added to the `docker-compose.de
 - Mother's address in `v2.birth-certificate-certified-copy.svg` now uses the `administrativeHierarchy` convenience variable (`{{$lookup $declaration "mother.address.administrativeHierarchy"}}`) instead of individual fields.
 - Docker swarm to Kubernetes migration script [#10858](https://github.com/opencrvs/opencrvs-core/issues/10858), [#10787](https://github.com/opencrvs/opencrvs-core/issues/10787)
 
+### Bug fixes
+
+- Sealed birth records are now hidden from search, reading and all actions for every role except the Registrar General, including the record details held in the search index [#13289](https://github.com/opencrvs/opencrvs-core/issues/13289), [#14440](https://github.com/opencrvs/opencrvs-core/issues/14440)
+- Hospital officials and community leaders can no longer start a marriage, divorce, adoption or name change declaration from the "+" menu, which previously crashed the application [#14345](https://github.com/opencrvs/opencrvs-core/issues/14345)
+- Marriage and divorce declaration titles now show the full names of both parties, falling back to "No name provided" when a name is missing, instead of only showing a surname [#14367](https://github.com/opencrvs/opencrvs-core/issues/14367)
+- Corrected the husband/wife name field labels on the divorce form [#14391](https://github.com/opencrvs/opencrvs-core/issues/14391)
+- Fixed the name change declaration: the National ID field no longer stays stuck disabled when the looked-up birth record has no National ID on file, and changing Form of ID no longer clears a completed birth registration number search [#14449](https://github.com/opencrvs/opencrvs-core/issues/14449), [#14450](https://github.com/opencrvs/opencrvs-core/issues/14450)
+- A dissolved marriage record can no longer be printed [#14396](https://github.com/opencrvs/opencrvs-core/issues/14396)
+- Fixed the adoption sealing integration failing to authenticate with the auth service
+
 ## 1.9.12
 
 ### Improvements
